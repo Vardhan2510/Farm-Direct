@@ -1,0 +1,55 @@
+const { body } = require('express-validator');
+const { ALL_ROLES } = require('../constants/roles');
+
+const registerValidator = [
+  body('name')
+    .trim()
+    .notEmpty().withMessage('Name is required')
+    .isLength({ min: 2, max: 100 }).withMessage('Name must be between 2 and 100 characters'),
+
+  body('email')
+    .trim()
+    .notEmpty().withMessage('Email is required')
+    .isEmail().withMessage('Please provide a valid email address')
+    .normalizeEmail(),
+
+  body('password')
+    .notEmpty().withMessage('Password is required')
+    .isLength({ min: 6 }).withMessage('Password must be at least 6 characters long'),
+
+  body('role')
+    .optional()
+    .isIn(ALL_ROLES).withMessage(`Role must be one of: ${ALL_ROLES.join(', ')}`),
+
+  body('phone')
+    .optional()
+    .trim()
+    .isLength({ max: 20 }).withMessage('Phone number must not exceed 20 characters'),
+
+  body('location')
+    .optional()
+    .trim()
+    .isLength({ max: 255 }).withMessage('Location must not exceed 255 characters')
+];
+
+const loginValidator = [
+  body('email')
+    .trim()
+    .notEmpty().withMessage('Email is required')
+    .isEmail().withMessage('Please provide a valid email address')
+    .normalizeEmail(),
+
+  body('password')
+    .notEmpty().withMessage('Password is required')
+];
+
+const refreshTokenValidator = [
+  body('refreshToken')
+    .notEmpty().withMessage('Refresh token is required')
+];
+
+module.exports = {
+  registerValidator,
+  loginValidator,
+  refreshTokenValidator
+};
